@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Raj Solanki — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0d1b2a;
+      --deep: #1b2c3e;
+      --teal: #17b8a6;
+      --gold: #f5c842;
+      --light: #f0ede6;
+      --muted: #8fa3b1;
+      --white: #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--light);
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--deep); }
+    ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(13,27,42,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(23,184,166,0.15);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2.5rem;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--teal); letter-spacing: 1px;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.9rem;
+      letter-spacing: 0.5px; transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+
+    section { padding: 6rem 2.5rem; max-width: 1100px; margin: 0 auto; }
+
+    #header {
+      min-height: 100vh;
+      max-width: 100%;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center;
+      padding: 0 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(23,184,166,0.12) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(245,200,66,0.07) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-block;
+      border: 1px solid var(--teal);
+      color: var(--teal); font-size: 0.75rem; letter-spacing: 3px;
+      text-transform: uppercase; padding: 0.4rem 1rem;
+      border-radius: 100px; margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900; line-height: 1.05;
+      color: var(--white);
+      animation: fadeUp 0.9s 0.1s ease both;
+    }
+    .hero-name span { color: var(--teal); }
+    .hero-tagline {
+      margin-top: 1rem; font-size: 1.1rem; color: var(--muted);
+      max-width: 520px; line-height: 1.7;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+    .hero-cta {
+      margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      animation: fadeUp 1s 0.3s ease both;
+    }
+    .btn {
+      padding: 0.8rem 2rem; border-radius: 6px; font-size: 0.95rem;
+      font-family: 'DM Sans', sans-serif; cursor: pointer; text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--teal); color: var(--navy); font-weight: 600;
+      box-shadow: 0 4px 20px rgba(23,184,166,0.35);
+    }
+    .btn-primary:hover { box-shadow: 0 6px 30px rgba(23,184,166,0.55); }
+    .btn-outline {
+      border: 1px solid rgba(240,237,230,0.3); color: var(--light); background: transparent;
+    }
+    .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+    .scroll-hint {
+      position: absolute; bottom: 2rem;
+      font-size: 0.75rem; letter-spacing: 2px; color: var(--muted);
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    .sec-label {
+      font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 0.6rem;
+    }
+    .sec-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; color: var(--white);
+      margin-bottom: 2.5rem;
+    }
+    .sec-title span { color: var(--teal); }
+    .divider {
+      width: 48px; height: 3px; background: var(--teal);
+      border-radius: 2px; margin: 0.8rem 0 2.5rem;
+    }
+
+    #about .about-grid {
+      display: grid; grid-template-columns: 1fr 1.6fr; gap: 4rem; align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-wrap::after {
+      content: '';
+      position: absolute; top: 16px; left: 16px;
+      width: 100%; height: 100%;
+      border: 2px solid var(--teal); border-radius: 12px;
+      z-index: 0;
+    }
+    .about-img {
+      width: 100%; border-radius: 12px; position: relative; z-index: 1;
+      display: flex; align-items: center; justify-content: center;
+      height: 320px; background: var(--deep);
+      border: 1px solid rgba(23,184,166,0.2);
+      overflow: hidden;
+    }
+    .avatar-placeholder {
+      font-size: 6rem; user-select: none;
+    }
+    .about-text p {
+      color: var(--muted); line-height: 1.8; font-size: 1rem; margin-bottom: 1rem;
+    }
+    .about-text p strong { color: var(--light); }
+
+    #skills { background: var(--deep); max-width: 100%; }
+    #skills > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+    .skills-inner { max-width: 1100px; margin: 0 auto; padding: 6rem 2.5rem; }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.2rem;
+    }
+    .skill-card {
+      background: var(--navy); border: 1px solid rgba(23,184,166,0.15);
+      border-radius: 10px; padding: 1.4rem 1.6rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .skill-card:hover { border-color: var(--teal); transform: translateY(-4px); }
+    .skill-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+    .skill-name { font-weight: 500; color: var(--light); font-size: 0.95rem; margin-bottom: 0.5rem; }
+    .skill-bar-bg {
+      height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden;
+    }
+    .skill-bar {
+      height: 100%; background: linear-gradient(90deg, var(--teal), var(--gold));
+      border-radius: 2px;
+      animation: barFill 1.2s ease both;
+    }
+
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.8rem;
+    }
+    .project-card {
+      background: var(--deep); border: 1px solid rgba(23,184,166,0.12);
+      border-radius: 14px; overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(23,184,166,0.5);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    }
+    .project-thumb {
+      height: 180px; display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem; background: linear-gradient(135deg, var(--deep) 0%, rgba(23,184,166,0.1) 100%);
+      border-bottom: 1px solid rgba(23,184,166,0.12);
+    }
+    .project-body { padding: 1.4rem 1.6rem; }
+    .project-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--white); margin-bottom: 0.5rem; }
+    .project-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      font-size: 0.7rem; letter-spacing: 0.5px; padding: 0.25rem 0.7rem;
+      background: rgba(23,184,166,0.12); color: var(--teal);
+      border-radius: 100px; border: 1px solid rgba(23,184,166,0.25);
+    }
+
+    #resume { background: var(--deep); max-width: 100%; }
+    .resume-inner { max-width: 1100px; margin: 0 auto; padding: 6rem 2.5rem; }
+    .resume-box {
+      background: var(--navy); border: 1px solid rgba(23,184,166,0.2);
+      border-radius: 16px; padding: 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 2rem;
+    }
+    .resume-box h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--white); margin-bottom: 0.5rem;
+    }
+    .resume-box p { color: var(--muted); font-size: 0.95rem; max-width: 480px; line-height: 1.7; }
+    .btn-gold {
+      background: var(--gold); color: var(--navy); font-weight: 700;
+      box-shadow: 0 4px 20px rgba(245,200,66,0.3);
+    }
+    .btn-gold:hover { box-shadow: 0 6px 30px rgba(245,200,66,0.5); }
+
+    #contact .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start;
+    }
+    .contact-info .info-item {
+      display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;
+    }
+    .info-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: rgba(23,184,166,0.1); border: 1px solid rgba(23,184,166,0.25);
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+    }
+    .info-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .info-val { color: var(--light); font-size: 0.95rem; }
+    .contact-form { display: flex; flex-direction: column; gap: 1.1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label { font-size: 0.8rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+    .form-group input, .form-group textarea {
+      background: var(--deep); border: 1px solid rgba(240,237,230,0.1);
+      border-radius: 8px; padding: 0.85rem 1rem;
+      color: var(--light); font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+      outline: none; transition: border-color 0.3s;
+      resize: none;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--teal); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    footer {
+      background: #07111b;
+      border-top: 1px solid rgba(23,184,166,0.1);
+      text-align: center; padding: 2.5rem 2rem;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; color: var(--teal); margin-bottom: 1rem;
+    }
+    .footer-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--teal); }
+    .footer-copy { font-size: 0.8rem; color: rgba(143,163,177,0.5); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(8px); }
+    }
+    @keyframes barFill {
+      from { width: 0 !important; }
+    }
+
+    .fade-in {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      #about .about-grid { grid-template-columns: 1fr; }
+      #contact .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .resume-box { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-logo">RS.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HEADER / HERO -->
+<section id="header">
+  <div class="hero-tag">✦ Available for Freelance &amp; Full-time</div>
+  <h1 class="hero-name">Raj <span>Solanki</span></h1>
+  <p class="hero-tagline">Front-End Developer &amp; Data Analytics Enthusiast</p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">View My Work</a>
+    <a href="#contact" class="btn btn-outline">Get In Touch</a>
+  </div>
+  <div class="scroll-hint">↓ &nbsp;scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid fade-in">
+    <div class="about-img-wrap">
+      <div class="about-img">
+        <span class="avatar-placeholder">👤</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <p class="sec-label">Who I Am</p>
+      <h2 class="sec-title">Passionate <span>Developer</span> &amp; Data Analyst</h2>
+      <div class="divider"></div>
+      <p>Hello! I'm <strong>Raj Solanki</strong>, a full-stack web developer and data analytics enthusiast with over 4 years of experience building modern, responsive web applications.</p>
+      <p>I specialize in crafting seamless user experiences that bridge the gap between beautiful design and rock-solid engineering. I love working with React, Node.js, and modern CSS to bring ideas to life.</p>
+      <p>When I'm not coding, I enjoy photography, hiking, and exploring the latest in design and technology.</p>
+      <div style="display:flex; gap:2rem; margin-top:1.5rem; flex-wrap:wrap;">
+        <div><div style="font-size:2rem; font-weight:700; color:var(--teal); font-family:'Playfair Display',serif;">4+</div><div style="color:var(--muted); font-size:0.85rem;">Years Experience</div></div>
+        <div><div style="font-size:2rem; font-weight:700; color:var(--teal); font-family:'Playfair Display',serif;">30+</div><div style="color:var(--muted); font-size:0.85rem;">Projects Done</div></div>
+        <div><div style="font-size:2rem; font-weight:700; color:var(--teal); font-family:'Playfair Display',serif;">18+</div><div style="color:var(--muted); font-size:0.85rem;">Happy Clients</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div id="skills">
+  <div class="skills-inner">
+    <p class="sec-label fade-in">What I Know</p>
+    <h2 class="sec-title fade-in">My <span>Skills</span></h2>
+    <div class="divider fade-in"></div>
+    <div class="skills-grid">
+
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🌐</div>
+        <div class="skill-name">HTML5</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:95%"></div></div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🎨</div>
+        <div class="skill-name">CSS3 / SASS</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:90%"></div></div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-name">JavaScript</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:88%"></div></div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-icon">⚛️</div>
+        <div class="skill-name">React.js</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:85%"></div></div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🟢</div>
+        <div class="skill-name">Node.js</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:80%"></div></div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🗄️</div>
+        <div class="skill-name">MongoDB / SQL</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:75%"></div></div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-icon">📈</div>
+        <div class="skill-name">Data Analysis</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:82%"></div></div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🐙</div>
+        <div class="skill-name">Git / GitHub</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:88%"></div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="sec-label fade-in">What I've Built</p>
+  <h2 class="sec-title fade-in">Featured <span>Project</span></h2>
+  <div class="divider fade-in"></div>
+  <div class="projects-grid" style="grid-template-columns: 1fr; max-width: 700px; margin: 0 auto;">
+
+    <div class="project-card fade-in">
+      <div class="project-thumb" style="height:220px; font-size:4.5rem;">🎉</div>
+      <div class="project-body" style="padding:2rem 2.2rem;">
+        <div class="project-title" style="font-size:1.4rem;">JM Events Website</div>
+        <div class="project-desc" style="font-size:0.98rem;">A complete event management website built for JM Events, showcasing services, event galleries, packages, and a booking inquiry form. Designed with a clean, modern layout to help clients browse offerings and get in touch easily for weddings, corporate events, and private celebrations.</div>
+        <div class="project-tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Responsive Design</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESUME -->
+<div id="resume">
+  <div class="resume-inner">
+    <p class="sec-label fade-in">My Background</p>
+    <h2 class="sec-title fade-in">Download <span>Resume</span></h2>
+    <div class="divider fade-in"></div>
+    <div class="resume-box fade-in">
+      <div>
+        <h3>Raj Solanki — Front-End Developer</h3>
+        <p>Get a detailed overview of my education, work experience, certifications, and technical skills. My resume is available in PDF format for easy viewing and printing.</p>
+      </div>
+      <a href="C:\Users\RAJ SOLANKI\OneDrive\Desktop\Portfolio\Raj Resume-1.pdf" class="btn btn-gold" download>⬇ &nbsp;Download Resume PDF</a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="sec-label fade-in">Let's Talk</p>
+  <h2 class="sec-title fade-in">Get In <span>Touch</span></h2>
+  <div class="divider fade-in"></div>
+  <div class="contact-grid fade-in">
+    <div class="contact-info">
+      <p style="color:var(--muted); line-height:1.8; margin-bottom:2rem;">Have a project in mind or just want to say hello? I'd love to hear from you. Fill out the form or reach me directly through the details below.</p>
+
+      <div class="info-item">
+        <div class="info-icon">📧</div>
+        <div>
+          <div class="info-label">Email</div>
+          <div class="info-val">rsolanki1509@gmail.com</div>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">📱</div>
+        <div>
+          <div class="info-label">Phone</div>
+          <div class="info-val">+91 8140888007</div>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-label">Location</div>
+          <div class="info-val">Vadodara, Gujarat — Open to Remote</div>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">🔗</div>
+        <div>
+          <div class="info-label">LinkedIn</div>
+          <div class="info-val">linkedin.com/in/rajsolanki</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="John" />
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Doe" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="john@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <input type="text" placeholder="Project Inquiry" />
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea rows="5" placeholder="Tell me about your project..."></textarea>
+      </div>
+      <button class="btn btn-primary" style="width:100%; padding:1rem;" onclick="handleSubmit(event)">Send Message ✦</button>
+      <p id="form-msg" style="display:none; color:var(--teal); font-size:0.9rem; margin-top:0.5rem;">✅ Message sent! I'll get back to you soon.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Raj Solanki.</div>
+  <div class="footer-links">
+    <a href="#header">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#resume">Resume</a>
+    <a href="#contact">Contact</a>
+    <a href="#">GitHub</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">Twitter</a>
+  </div>
+  <p class="footer-copy">© 2026 Raj Solanki. All rights reserved. Built with HTML, CSS &amp; JavaScript.</p>
+</footer>
+
+<script>
+  // Scroll-triggered fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+        observer.unobserve(el.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Form submit handler
+  function handleSubmit(e) {
+    e.preventDefault();
+    const msg = document.getElementById('form-msg');
+    msg.style.display = 'block';
+    setTimeout(() => msg.style.display = 'none', 5000);
+  }
+
+  // Active nav link highlight
+  const sections = document.querySelectorAll('section, [id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--teal)' : '';
+    });
+  });
+</script>
+</body>
+</html>
